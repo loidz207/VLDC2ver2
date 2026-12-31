@@ -90,13 +90,14 @@
         const parsed = JSON.parse(raw);
         return {
           theme: parsed.theme || 'light',
+          sidebarCollapsed: !!parsed.sidebarCollapsed,
           answers: parsed.answers || {},       // { qId: { selected, correct } }
           bookmarks: parsed.bookmarks || {},   // { qId: true }
           mockHistory: parsed.mockHistory || []
         };
       }
     } catch (e) {}
-    return { theme: 'light', answers: {}, bookmarks: {}, mockHistory: [] };
+    return { theme: 'light', sidebarCollapsed: false, answers: {}, bookmarks: {}, mockHistory: [] };
   }
 
   function saveStore() {
@@ -206,12 +207,30 @@
     saveStore();
   };
 
+  function applySidebarState() {
+    document.body.classList.toggle('sidebar-collapsed', !!store.sidebarCollapsed);
+    const btn = document.getElementById('sidebar-toggle-btn');
+    if (btn) {
+      btn.title = store.sidebarCollapsed
+        ? 'Hiện mục lục (phím Tab)'
+        : 'Ẩn mục lục (phím Tab)';
+    }
+  }
+
   window.toggleSidebar = function (force) {
+    const isMobile = window.innerWidth <= 960;
     const sb = document.getElementById('sidebar');
     const ov = document.getElementById('sidebar-overlay');
-    const willOpen = typeof force === 'boolean' ? force : !sb.classList.contains('open');
-    sb.classList.toggle('open', willOpen);
-    ov.classList.toggle('open', willOpen);
+    if (isMobile) {
+      const willOpen = typeof force === 'boolean' ? force : !sb.classList.contains('open');
+      sb.classList.toggle('open', willOpen);
+      ov.classList.toggle('open', willOpen);
+    } else {
+      const willCollapse = typeof force === 'boolean' ? !force : !store.sidebarCollapsed;
+      store.sidebarCollapsed = willCollapse;
+      applySidebarState();
+      saveStore();
+    }
   };
 
   window.openLightbox = function (src, caption) {
@@ -292,7 +311,7 @@
     }
 
     if (route.chId) openAccordions.add(route.chId);
-    toggleSidebar(false);
+    if (window.innerWidth <= 960) toggleSidebar(false);
     renderSidebar();
     renderMain();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1607,6 +1626,7 @@
   // Boot
   function init() {
     applyTheme();
+    applySidebarState();
     indexAllData();
     renderSidebar();
     renderMain();
@@ -1632,6 +1652,12 @@
       if (e.key === 'Escape') {
         closeLightbox();
         closeConstantsModal();
+      } else if (e.key === 'Tab' && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+          e.preventDefault();
+          toggleSidebar();
+        }
       }
     });
   }

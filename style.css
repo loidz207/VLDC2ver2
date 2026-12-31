@@ -395,6 +395,20 @@ html, body {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  transition: margin-left 0.25s ease;
+}
+
+/* Desktop Sidebar Collapsed State */
+@media (min-width: 961px) {
+  body.sidebar-collapsed .sidebar {
+    transform: translateX(-100%);
+  }
+  body.sidebar-collapsed .main-wrapper {
+    margin-left: 0;
+  }
+  body.sidebar-collapsed .main-content {
+    max-width: 1180px;
+  }
 }
 
 .topbar {
