@@ -701,6 +701,20 @@
                     <td>${fmtText(r.formula)}</td>
                     <td>${fmtText(r.note)}</td>
                   </tr>
+                  ${(r.figures && r.figures.length) ? `
+                  <tr class="formula-fig-row">
+                    <td colspan="4">
+                      <div class="formula-fig-grid">
+                        ${r.figures.map(fig => `
+                          <div class="formula-fig-item" onclick="openLightbox('${escJsArg(fig.src)}', '${escJsArg(fig.title)}')">
+                            <img src="${esc(fig.src)}" alt="${esc(fig.title)}" loading="lazy" />
+                            <div class="formula-fig-cap">${fmtText(fig.title)}</div>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </td>
+                  </tr>
+                  ` : ''}
                 `).join('')}
               </tbody>
             </table>

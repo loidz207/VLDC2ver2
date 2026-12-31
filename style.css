@@ -922,6 +922,47 @@ html, body {
 .data-table tr:last-child td { border-bottom: none; }
 .data-table tr:hover td { background: var(--surface-alt); }
 
+.formula-fig-row td {
+  background: var(--surface-alt) !important;
+  padding: 12px 14px !important;
+}
+
+.formula-fig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.formula-fig-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  text-align: center;
+  cursor: zoom-in;
+  transition: transform 0.14s, box-shadow 0.14s;
+}
+
+.formula-fig-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.formula-fig-item img {
+  max-width: 100%;
+  height: auto;
+  max-height: 155px;
+  display: block;
+  margin: 0 auto;
+}
+
+.formula-fig-cap {
+  margin-top: 5px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #334155;
+}
+
 /* Theory Topic Box */
 .topic-box {
   border: 1px solid var(--border);

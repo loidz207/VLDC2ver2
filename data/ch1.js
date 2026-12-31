@@ -63,7 +63,13 @@ window.VLDC2_CHAPTERS.push({
               "num": 3,
               "name": "$\\vec{E}$ của dây, cung, vòng, đĩa",
               "formula": "Dây vô hạn: $E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0 r} = \\dfrac{2k\\lambda}{r}$\nCung góc $\\alpha$: $E_O = \\dfrac{2k\\lambda}{R}\\sin\\dfrac{\\alpha}{2}$\nVòng tròn: $E_x = \\dfrac{kQx}{(R^2 + x^2)^{3/2}}$\nĐĩa tròn: $E_x = \\dfrac{\\sigma}{2\\varepsilon_0}\\left(1 - \\dfrac{|x|}{\\sqrt{R^2 + x^2}}\\right)$",
-              "note": "Với dây thẳng hữu hạn tại điểm $M$ cách dây đoạn $d$: $E_\\perp = \\dfrac{k\\lambda}{d}(\\sin\\theta_2 - \\sin\\theta_1)$, $E_\\parallel = \\dfrac{k\\lambda}{d}(\\cos\\theta_1 - \\cos\\theta_2)$."
+              "note": "Với dây thẳng hữu hạn tại điểm $M$ cách dây đoạn $d$: $E_\\perp = \\dfrac{k\\lambda}{d}(\\sin\\theta_2 - \\sin\\theta_1)$, $E_\\parallel = \\dfrac{k\\lambda}{d}(\\cos\\theta_1 - \\cos\\theta_2)$.",
+              "figures": [
+                { "title": "Dây thẳng hữu hạn ($E_\\perp$, $E_\\parallel$, $\\theta_1$, $\\theta_2$)", "src": "assets/figs/ch1_f_day_huu_han.svg" },
+                { "title": "Cung tròn góc $\\alpha$", "src": "assets/figs/ch1_f_cung_tron.svg" },
+                { "title": "Vòng tròn tích điện ($Q, R$)", "src": "assets/figs/ch1_f_vong_tron.svg" },
+                { "title": "Đĩa tròn tích điện ($\\sigma, R$)", "src": "assets/figs/ch1_f_dia_tron.svg" }
+              ]
             },
             {
               "num": 4,
@@ -75,7 +81,10 @@ window.VLDC2_CHAPTERS.push({
               "num": 5,
               "name": "Điện trường của lưỡng cực ($r \\gg \\ell$)",
               "formula": "Trên trục: $\\vec{E}_{\\text{trục}} = \\dfrac{2k\\vec{p}}{r^3}$\nTrung trực: $\\vec{E}_\\perp = -\\dfrac{k\\vec{p}}{r^3}$",
-              "note": "Cường độ giảm nhanh theo $1/r^3$; trên trục $\\vec{E} \\uparrow\\uparrow \\vec{p}$, trên trung trực $\\vec{E} \\uparrow\\downarrow \\vec{p}$."
+              "note": "Cường độ giảm nhanh theo $1/r^3$; trên trục $\\vec{E} \\uparrow\\uparrow \\vec{p}$, trên trung trực $\\vec{E} \\uparrow\\downarrow \\vec{p}$.",
+              "figures": [
+                { "title": "Điện trường lưỡng cực: Trên trục & Trung trực", "src": "assets/figs/ch1_f_luong_cuc.svg" }
+              ]
             }
           ]
         },
