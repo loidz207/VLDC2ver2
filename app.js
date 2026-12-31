@@ -992,6 +992,7 @@
           ` : ''}
           ${!isExam ? `
             <button class="btn btn-outline btn-sm" onclick="shuffleCurrentQuiz()">🔀 Trộn câu</button>
+            ${baseStats.wrong > 0 ? `<button class="btn btn-outline btn-sm" style="color:var(--crimson);border-color:var(--crimson-border)" onclick="retryWrongAnswers()">🔁 Làm lại câu sai (${baseStats.wrong})</button>` : ''}
             <button class="btn btn-outline btn-sm" onclick="resetSectionAnswers()">🔄 Làm lại mục này</button>
           ` : ''}
         </div>
@@ -1156,7 +1157,7 @@
             } else if (oi === picked) {
               ocls += ' selected';
             }
-            const disabled = isExam && quizRuntime.examSubmitted ? 'disabled' : '';
+            const disabled = revealed ? 'disabled' : '';
             return `
               <button class="${ocls}" ${disabled} onclick="selectOption('${q.id}', ${oi})">
                 <span class="opt-letter">${LETTERS[oi]}</span>
@@ -1197,6 +1198,8 @@
       quizRuntime.examAnswers[qId] = optIdx;
       renderMain();
     } else {
+      // Lock already-answered questions until Reset or Retry Wrong Answers
+      if (store.answers[qId] !== undefined) return;
       store.answers[qId] = { selected: optIdx, correct: optIdx === q.answer };
       saveStore();
       // Re-render only smoothly (or full main to update palette & explanation)
@@ -1313,6 +1316,16 @@
       [units[i], units[j]] = [units[j], units[i]];
     }
     quizRuntime.shuffledIds = units.flat().map(q => q.id);
+    renderMain();
+  };
+
+  window.retryWrongAnswers = function () {
+    const list = window._ACTIVE_BASE_QUESTIONS || [];
+    const wrongList = list.filter(q => store.answers[q.id] && !store.answers[q.id].correct);
+    if (!wrongList.length) return;
+    if (!confirm(`Mở khóa ${wrongList.length} câu đã làm sai trong mục này để chọn lại? (Các câu làm đúng vẫn được giữ nguyên)`)) return;
+    wrongList.forEach(q => { delete store.answers[q.id]; });
+    saveStore();
     renderMain();
   };
 

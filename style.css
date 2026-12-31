@@ -1377,6 +1377,11 @@ html, body {
   background: var(--primary-soft);
 }
 
+.opt-btn:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
 .opt-letter {
   flex-shrink: 0;
   width: 26px;
