@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PH1120 – Hệ thống Ôn tập & Trắc nghiệm Vật lý Đại cương 2 (ĐHBK Hà Nội)</title>
+  <link rel="stylesheet" href="assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Mobile Drawer Overlay -->
+  <div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand" onclick="navigate({ view: 'dashboard' })">
+          <div class="brand-badge">PH1120</div>
+          <div class="brand-text">
+            <div class="brand-title">Vật lý Đại cương 2</div>
+            <div class="brand-sub">ĐHBK Hà Nội • Trọn bộ 8 Chuyên đề</div>
+          </div>
+        </div>
+        <button class="icon-btn mobile-only" onclick="toggleSidebar(false)" aria-label="Đóng menu">✕</button>
+      </div>
+
+      <div class="sidebar-search">
+        <input id="global-search" type="search" placeholder="Tìm công thức, bẫy, câu hỏi..." autocomplete="off" />
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <!-- Populated dynamically by app.js -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-mini">
+          <div class="progress-mini-row">
+            <span>Tiến độ tổng thể</span>
+            <strong id="sidebar-progress-text">0%</strong>
+          </div>
+          <div class="progress-bar-track">
+            <div id="sidebar-progress-fill" class="progress-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" onclick="toggleSidebar(true)" aria-label="Mở menu">☰</button>
+          <div id="breadcrumb" class="breadcrumb">Tổng quan khóa học</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-chip" onclick="openConstantsModal()" title="Bảng hằng số vật lý chuẩn PH1120">
+            <span>📐</span><span class="hide-sm">Hằng số</span>
+          </button>
+          <button class="btn-chip" onclick="navigate({ view: 'mock-setup' })" title="Tạo đề thi thử tổng hợp">
+            <span>⏱️</span><span class="hide-sm">Thi thử CK</span>
+          </button>
+          <button class="btn-chip" id="mistakes-btn" onclick="navigate({ view: 'review-bank', tab: 'mistakes' })" title="Xem lại câu sai & đánh dấu">
+            <span>🔖</span><span class="hide-sm">Ôn câu sai</span>
+            <span id="mistake-badge" class="badge-count hidden">0</span>
+          </button>
+          <button class="icon-btn" id="theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng / Tối">🌙</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <div class="loading-screen">
+          <div class="spinner"></div>
+          <p>Đang nạp dữ liệu 8 chuyên đề PH1120...</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- CONSTANTS MODAL -->
+  <div id="constants-modal" class="modal hidden" onclick="if(event.target===this) closeConstantsModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📐 Hằng số vật lý chuẩn thi Cuối kỳ PH1120 (ĐHBK Hà Nội)</h3>
+        <button class="icon-btn" onclick="closeConstantsModal()">✕</button>
+      </div>
+      <div id="constants-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div id="lightbox" class="modal hidden" onclick="closeLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+      <img id="lightbox-img" alt="Hình minh họa" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Offline KaTeX -->
+  <script src="assets/katex/katex.min.js"></script>
+  <script src="assets/katex/auto-render.min.js"></script>
+
+  <!-- Chapter Data Modules (100% file:// compatible!) -->
+  <script>window.VLDC2_CHAPTERS = [];</script>
+  <script src="data/ch1.js"></script>
+  <script src="data/ch2.js"></script>
+  <script src="data/ch3.js"></script>
+  <script src="data/ch4.js"></script>
+  <script src="data/ch5.js"></script>
+  <script src="data/ch6.js"></script>
+  <script src="data/ch7.js"></script>
+  <script src="data/ch8.js"></script>
+
+  <!-- Core App -->
+  <script src="app.js"></script>
+</body>
+</html>
